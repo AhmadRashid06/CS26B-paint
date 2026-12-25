@@ -1,3 +1,5 @@
+// Roll No: BSCS26048
+// MOHAMMAD AHMAD RASHID
 #include "picture.h"
 #include "helper.h"
 #include <iostream>

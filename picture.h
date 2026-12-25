@@ -1,3 +1,5 @@
+// Roll No: BSCS26048
+// MOHAMMAD AHMAD RASHID
 #ifndef PICTURE_H
 #define PICTURE_H
 
