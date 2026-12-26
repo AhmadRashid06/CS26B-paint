@@ -57,6 +57,35 @@ void red(Picture& img) {
     }
 }
 
+void tint(Picture& img, int tr, int tg, int tb) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int r = img.pic[x][y][0] + tr;
+            int g = img.pic[x][y][1] + tg;
+            int b = img.pic[x][y][2] + tb;
+            if (r > 255)
+                r = 255;
+            if (r < 0)
+                r = 0;
+            if (g > 255)
+                g = 255;
+            if (g < 0)
+                g = 0;
+            if (b > 255)
+                b = 255;
+            if (b < 0)
+                b = 0;
+            img.pic[x][y][0] = r;
+            img.pic[x][y][1] = g;
+            img.pic[x][y][2] = b;
+            x++;
+        }
+        y++;
+    }
+}
+
 
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
