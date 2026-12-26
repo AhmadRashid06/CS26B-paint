@@ -119,6 +119,11 @@ void border(Picture& img, int thick, int r, int b, int g) {
     }
 }
 
+void frame(Picture& img, int thick) {
+    border(img, thick, 139, 69, 19);
+    border(img, thick / 2, 210, 180, 140);
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
