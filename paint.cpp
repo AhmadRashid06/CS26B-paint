@@ -15,10 +15,24 @@ void setpixel(Picture$ img, int x, int y, int r, int g, int b) {
     }
 }
 
+void blank(Picture& img, int w, int h) {
+    img.W = w;
+    img.H = h;
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            setpixel(0, 0, 255, 255, 255);
+            x++;
+        }
+        y++;
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
-    img.W = 400;
+    img.W = 400; 
     img.H = 300;
 
     int y = 0;
