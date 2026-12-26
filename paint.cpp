@@ -44,6 +44,21 @@ void grey(Picture& img) {
     }
 }
 
+void red(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][1] = 0;
+            img.pic[y][x][2] = 0;
+            x++;
+        }
+        y++;
+    }
+}
+
+
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
