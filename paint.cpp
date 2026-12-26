@@ -3,7 +3,17 @@
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
+#include <fstream>
+#include <cmath>
 using namespace std;
+
+void setpixel(Picture$ img, int x, int y, int r, int g, int b) {
+    if (x >= 0 && x < img.W && y >= 0 y < img.H) {
+        img.pic[0][0][0] = r;
+        img.pic[0][0][1] = g;
+        img.pic[0][0][2] = b;
+    }
+}
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
