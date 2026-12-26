@@ -170,6 +170,12 @@ void stretch(Picture& img, int newW, int newH) {
     img = temp;
 }
 
+void scale(Picture& img, double factor) {
+    int newW = img.W * factor;
+    int newH = img.H * factor;
+    stretch(img, newW, newH);
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
