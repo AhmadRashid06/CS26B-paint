@@ -144,6 +144,32 @@ void crop(Picture& img, int x1, int x2, int y1, int y2) {
     img = temp;
 }
 
+void stretch(Picture& img, int newW, int newH) {
+    if (newW > 1000)
+        newW = 1000;
+    if (newH > 1000)
+        newH = 1000;
+    Picture temp;
+    temp.W = newW;
+    temp.H = newH;
+    int y = 0;
+    while (y < newH) {
+        int x = 0;
+        while (x < newW) {
+            int oldX = x * img.W / newW;
+            int oldY = y * img.H / newH;
+            int c = 0;
+            while (c < 3) {
+                temp.pic[x][y][c] = img.pic[oldX][oldY][c];
+                c++;
+            }
+            x++;
+        }
+        y++;
+    }
+    img = temp;
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
