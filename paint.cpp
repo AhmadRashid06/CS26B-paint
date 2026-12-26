@@ -105,6 +105,20 @@ void mirror(Picture& img) {
     }
 }
 
+void border(Picture& img, int thick, int r, int b, int g) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            if (x<thick || x> img.W - thick || y<thick || y> img.H - thick) {
+                setpixel(img, x, y, r, g, b);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
