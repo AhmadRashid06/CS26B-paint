@@ -124,6 +124,26 @@ void frame(Picture& img, int thick) {
     border(img, thick / 2, 210, 180, 140);
 }
 
+void crop(Picture& img, int x1, int x2, int y1, int y2) {
+    Picture temp;
+    temp.W = x2 - x1;
+    temp.H = y2 - y1;
+    int y = 0;
+    while (y < temp.H) {
+        int x = 0;
+        while (x < temp.W) {
+            int c = 0;
+            while (c < 3) {
+                temp.pic[x][y][c] = img.pic[x1 + x][y1 + y][c];
+                c++;
+            }
+            x++;
+        }
+        y++;
+    }
+    img = temp;
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
