@@ -86,7 +86,24 @@ void tint(Picture& img, int tr, int tg, int tb) {
     }
 }
 
-
+void mirror(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int opp = img.W - x - 1;
+            int i = 0;
+            while (i < 3) {
+                unsigned char temp = img.pic[x][y][i];
+                img.pic[x][y][i] = img.pic[opp][y][i];
+                img.pic[opp][y][i] = temp;
+                i++;
+            }
+            x++;
+        }
+        y++;
+    }
+}
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
