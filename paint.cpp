@@ -29,6 +29,21 @@ void blank(Picture& img, int w, int h) {
     }
 }
 
+void grey(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int avg = (img.pic[x][y][0] + img.pic[x][y][1] + img.pic[x][y][2]) / 3;
+            img.pic[x][y][0] = avg;
+            img.pic[x][y][1] = avg;
+            img.pic[x][y][2] = avg;
+            x++;
+        }
+        y++;
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
