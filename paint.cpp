@@ -176,6 +176,13 @@ void scale(Picture& img, double factor) {
     stretch(img, newW, newH);
 }
 
+int readnumber(string prompt) {
+    int num;
+    cout << prompt;
+    cin >> num;
+    return num;
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
