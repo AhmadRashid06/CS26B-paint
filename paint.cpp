@@ -7,11 +7,11 @@
 #include <cmath>
 using namespace std;
 
-void setpixel(Picture$ img, int x, int y, int r, int g, int b) {
-    if (x >= 0 && x < img.W && y >= 0 y < img.H) {
-        img.pic[0][0][0] = r;
-        img.pic[0][0][1] = g;
-        img.pic[0][0][2] = b;
+void setpixel(Picture& img, int x, int y, int r, int g, int b) {
+    if (x >= 0 && x < img.W && y >= 0 && y < img.H) {
+        img.pic[y][x][0] = r;
+        img.pic[y][x][1] = g;
+        img.pic[y][x][2] = b;
     }
 }
 
@@ -22,7 +22,7 @@ void blank(Picture& img, int w, int h) {
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            setpixel(0, 0, 255, 255, 255);
+            setpixel(img, x, y, 255, 255, 255);
             x++;
         }
         y++;
@@ -34,10 +34,10 @@ void grey(Picture& img) {
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            int avg = (img.pic[x][y][0] + img.pic[x][y][1] + img.pic[x][y][2]) / 3;
-            img.pic[x][y][0] = avg;
-            img.pic[x][y][1] = avg;
-            img.pic[x][y][2] = avg;
+            int avg = (img.pic[y][x][0] + img.pic[y][x][1] + img.pic[y][x][2]) / 3;
+            img.pic[y][x][0] = avg;
+            img.pic[y][x][1] = avg;
+            img.pic[y][x][2] = avg;
             x++;
         }
         y++;
@@ -62,9 +62,9 @@ void tint(Picture& img, int tr, int tg, int tb) {
     while (y < img.H) {
         int x = 0;
         while (x < img.W) {
-            int r = img.pic[x][y][0] + tr;
-            int g = img.pic[x][y][1] + tg;
-            int b = img.pic[x][y][2] + tb;
+            int r = img.pic[y][x][0] + tr;
+            int g = img.pic[y][x][1] + tg;
+            int b = img.pic[y][x][2] + tb;
             if (r > 255)
                 r = 255;
             if (r < 0)
@@ -77,9 +77,9 @@ void tint(Picture& img, int tr, int tg, int tb) {
                 b = 255;
             if (b < 0)
                 b = 0;
-            img.pic[x][y][0] = r;
-            img.pic[x][y][1] = g;
-            img.pic[x][y][2] = b;
+            img.pic[y][x][0] = r;
+            img.pic[y][x][1] = g;
+            img.pic[y][x][2] = b;
             x++;
         }
         y++;
@@ -90,7 +90,7 @@ void mirror(Picture& img) {
     int y = 0;
     while (y < img.H) {
         int x = 0;
-        while (x < img.W) {
+        while (x < img.W / 2) {
             int opp = img.W - x - 1;
             int i = 0;
             while (i < 3) {
@@ -105,7 +105,7 @@ void mirror(Picture& img) {
     }
 }
 
-void border(Picture& img, int thick, int r, int b, int g) {
+void border(Picture& img, int thick, int r, int g, int b) {
     int y = 0;
     while (y < img.H) {
         int x = 0;
@@ -124,7 +124,7 @@ void frame(Picture& img, int thick) {
     border(img, thick / 2, 210, 180, 140);
 }
 
-void crop(Picture& img, int x1, int x2, int y1, int y2) {
+void crop(Picture& img, int x1, int y1, int x2, int y2) {
     Picture temp;
     temp.W = x2 - x1;
     temp.H = y2 - y1;
@@ -194,7 +194,7 @@ void line(Picture& img, int x1, int y1, int x2, int y2, int r, int g, int b) {
     while (i <= steps) {
         int x = x1 + (x2 - x1) * i / steps;
         int y = y1 + (y2 - y1) * i / steps;
-        set_pixel(img, x, y, r, g, b);
+        setpixel(img, x, y, r, g, b);
         i++;
     }
 }
@@ -221,7 +221,7 @@ void circle(Picture& img, int cx, int cy, int radius, int r, int g, int b) {
             int dy = y - cy;
             double dist = sqrt(dx * dx + dy * dy);
             if (dist >= radius - 1 && dist <= radius + 1) {
-                set_pixel(img, x, y, r, g, b);
+                setpixel(img, x, y, r, g, b);
             }
             x++;
         }
@@ -238,7 +238,7 @@ void arc(Picture& img, int cx, int cy, int radius, int r, int g, int b) {
             int dy = y - cy;
             double dist = sqrt(dx * dx + dy * dy);
             if (dist >= radius - 1 && dist <= radius + 1) {
-                set_pixel(img, x, y, r, g, b);
+                setpixel(img, x, y, r, g, b);
             }
             x++;
         }
@@ -289,10 +289,41 @@ void text(Picture& img, int x, int y, string msg, int r, int g, int b) {
     }
 }
 
+bool load_bmp(Picture& img, string filename) {
+    ifstream file(filename, ios::binary);
+    if (!file) {
+        cout << "Could not open file: " << filename << endl;
+        return false;
+    }
+
+    unsigned char header[54];
+    file.read((char*)header, 54);
+    img.W = header[18] + (header[19] << 8) + (header[20] << 16) + (header[21] << 24);
+    img.H = header[22] + (header[23] << 8) + (header[24] << 16) + (header[25] << 24);
+
+    int padding = (4 - (img.W * 3) % 4) % 4;
+
+    int y = img.H - 1;
+    while (y >= 0) {
+        int x = 0;
+        while (x < img.W) {
+            unsigned char bgr[3];
+            file.read((char*)bgr, 3);
+            img.pic[y][x][0] = bgr[2];
+            img.pic[y][x][1] = bgr[1];
+            img.pic[y][x][2] = bgr[0];
+            x = x + 1;
+        }
+        file.ignore(padding);
+        y = y - 1;
+    }
+    return true;
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
-    img.W = 400; 
+    img.W = 400;
     img.H = 300;
 
     int y = 0;
@@ -307,41 +338,83 @@ int main() {
         y++;
     }
 
-    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
+    int curR = 255, curG = 255, curB = 0; // Yellow brush
+
+    cout << "Left Mouse: paint | Q: quit | O: load BMP\n";
+    cout << "G: grey | R: red | T: tint | M: mirror | B: border | F: frame\n";
+    cout << "C: crop | S: scale | E: stretch\n";
+    cout << "L: line | 1: rect | 2: circle | 3: arc | 4: triangle | 5: shape | X: text\n";
 
     while (display(img, 60)) {
-        // is_key_pressed: true only ONCE per key press
+        Position pos = get_mouse_pos();
+
         if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
+            close_display();
         }
 
-        // is_mouse_left_pressed: true only in the one frame the button goes down
         if (is_mouse_left_pressed()) {
-            Position pos = get_mouse_pos();
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
 
-        // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
-            Position pos = get_mouse_pos();
-
-            // 5x5 patch (25 pixels around cursor), clamped to image bounds
             int dy = -2;
             while (dy <= 2) {
                 int dx = -2;
                 while (dx <= 2) {
-                    int px = pos.x + dx;
-                    int py = pos.y + dy;
-                    if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
-                    }
+                    setpixel(img, pos.x + dx, pos.y + dy, curR, curG, curB);
                     dx++;
                 }
                 dy++;
             }
+        }
+
+        // Load BMP
+        if (is_key_pressed('O')) {
+            string fname;
+            cout << "BMP filename: ";
+            cin >> fname;
+            load_bmp(img, fname);
+        }
+
+        // Filters
+        if (is_key_pressed('G')) grey(img);
+        if (is_key_pressed('R')) red(img);
+        if (is_key_pressed('T')) tint(img, 30, 0, -20);
+
+        // Image edits
+        if (is_key_pressed('M')) mirror(img);
+        if (is_key_pressed('B')) border(img, 10, 0, 0, 0);
+        if (is_key_pressed('F')) frame(img, 20);
+        if (is_key_pressed('C')) {
+            int w = readnumber("Crop width: ");
+            int h = readnumber("Crop height: ");
+            crop(img, 0, 0, w, h);
+        }
+        if (is_key_pressed('S')) scale(img, 0.5);
+        if (is_key_pressed('E')) {
+            int w = readnumber("New width: ");
+            int h = readnumber("New height: ");
+            stretch(img, w, h);
+        }
+
+        // Shapes (drawn at mouse cursor)
+        if (is_key_pressed('L')) line(img, pos.x, pos.y, pos.x + 60, pos.y + 40, curR, curG, curB);
+        if (is_key_pressed('1')) rectangle(img, pos.x, pos.y, 60, 40, curR, curG, curB);
+        if (is_key_pressed('2')) circle(img, pos.x, pos.y, 30, curR, curG, curB);
+        if (is_key_pressed('3')) arc(img, pos.x, pos.y, 30, curR, curG, curB);
+        if (is_key_pressed('4')) triangle(img, pos.x, pos.y - 30, pos.x - 30, pos.y + 30, pos.x + 30, pos.y + 30, curR, curG, curB);
+        if (is_key_pressed('5')) {
+            int type = readnumber("Shape (1=Rect, 2=Circle, 3=Triangle): ");
+            shape(img, type, pos.x, pos.y, 30, curR, curG, curB);
+        }
+
+        // Text
+        if (is_key_pressed('X')) {
+            string msg;
+            cout << "Enter text: ";
+            cin >> msg;
+            text(img, pos.x, pos.y, msg, curR, curG, curB);
         }
     }
 
