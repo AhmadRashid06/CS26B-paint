@@ -258,6 +258,37 @@ void shape(Picture& img, int type, int x, int y, int size, int r, int g, int b) 
     }
 }
 
+void text(Picture& img, int x, int y, string msg, int r, int g, int b) {
+    int i = 0;
+    while (i < msg.length()) {
+        char ch = msg[i];
+        int ox = x + i * 10;
+        if (ch == 'H' || ch == 'h') {
+            line(img, ox, y, ox, y + 12, r, g, b);
+            line(img, ox + 6, y, ox + 6, y + 12, r, g, b);
+            line(img, ox, y + 6, ox + 6, y + 6, r, g, b);
+        }
+        else if (ch == 'I' || ch == 'i') {
+            line(img, ox + 3, y, ox + 3, y + 12, r, g, b);
+        }
+        else if (ch == 'O' || ch == 'o') {
+            rectangle(img, ox, y, 6, 12, r, g, b);
+        }
+        else if (ch == 'T' || ch == 't') {
+            line(img, ox, y, ox + 6, y, r, g, b);
+            line(img, ox + 3, y, ox + 3, y + 12, r, g, b);
+        }
+        else if (ch == 'L' || ch == 'l') {
+            line(img, ox, y, ox, y + 12, r, g, b);
+            line(img, ox, y + 12, ox + 6, y + 12, r, g, b);
+        }
+        else if (ch != ' ') {
+            rectangle(img, ox, y, 6, 12, r, g, b);
+        }
+        i++;
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
