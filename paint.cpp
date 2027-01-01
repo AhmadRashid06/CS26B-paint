@@ -183,6 +183,23 @@ int readnumber(string prompt) {
     return num;
 }
 
+void line(Picture& img, int x1, int y1, int x2, int y2, int r, int g, int b) {
+    int steps = abs(x2 - x1);
+    if (abs(y2 - y1) > steps) steps = abs(y2 - y1);
+    if (steps == 0) {
+        setpixel(img, x1, y1, r, g, b);
+        return;
+    }
+    int i = 0;
+    while (i <= steps) {
+        int x = x1 + (x2 - x1) * i / steps;
+        int y = y1 + (y2 - y1) * i / steps;
+        set_pixel(img, x, y, r, g, b);
+        i++;
+    }
+}
+
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
