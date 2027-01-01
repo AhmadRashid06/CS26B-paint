@@ -229,6 +229,23 @@ void circle(Picture& img, int cx, int cy, int radius, int r, int g, int b) {
     }
 }
 
+void arc(Picture& img, int cx, int cy, int radius, int r, int g, int b) {
+    int y = cy - radius;
+    while (y <= cy) { //
+        int x = cx - radius;
+        while (x <= cx + radius) {
+            int dx = x - cx;
+            int dy = y - cy;
+            double dist = sqrt(dx * dx + dy * dy);
+            if (dist >= radius - 1 && dist <= radius + 1) {
+                set_pixel(img, x, y, r, g, b);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
