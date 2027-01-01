@@ -246,6 +246,18 @@ void arc(Picture& img, int cx, int cy, int radius, int r, int g, int b) {
     }
 }
 
+void shape(Picture& img, int type, int x, int y, int size, int r, int g, int b) {
+    if (type == 1) {
+        rectangle(img, x, y, size, size, r, g, b);
+    }
+    else if (type == 2) {
+        circle(img, x, y, size, r, g, b);
+    }
+    else if (type == 3) {
+        triangle(img, x, y - size, x - size, y + size, x + size, y + size, r, g, b);
+    }
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
