@@ -206,6 +206,12 @@ void rectangle(Picture& img, int x, int y, int w, int h, int r, int g, int b) {
     line(img, x + w, y, x + w, y + h, r, g, b);
 }
 
+void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int r, int g, int b) {
+    line(img, x1, y1, x2, y2, r, g, b);
+    line(img, x2, y2, x3, y3, r, g, b);
+    line(img, x3, y3, x1, y1, r, g, b);
+}
+
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
 int main() {
