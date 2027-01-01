@@ -199,6 +199,12 @@ void line(Picture& img, int x1, int y1, int x2, int y2, int r, int g, int b) {
     }
 }
 
+void rectangle(Picture& img, int x, int y, int w, int h, int r, int g, int b) {
+    line(img, x, y, x + w, y, r, g, b);
+    line(img, x, y + h, x + w, y + h, r, g, b);
+    line(img, x, y, x, y + h, r, g, b);
+    line(img, x + w, y, x + w, y + h, r, g, b);
+}
 
 Picture img; // You can load any bmp image into this Picture struct and display() will show it in a window.
 
